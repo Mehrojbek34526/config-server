@@ -9,7 +9,21 @@ spring:
         git:
           uri: https://github.com/Mehrojbek34526/config-properties.git
           clone-on-start: true
-  security:
-    user:
-      name: ${CONFIG_USERNAME}
-      password: ${CONFIG_PASSWORD}
+  rabbitmq:
+    host: localhost
+    port: 4672
+    username: guest
+    password: guest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "bus-refresh"
+  endpoint:
+    busrefresh:
+      enabled: true
+
+basic:
+  username: ${CONFIG_USERNAME}
+  password: ${CONFIG_PASSWORD}
